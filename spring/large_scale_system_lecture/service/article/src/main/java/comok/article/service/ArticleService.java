@@ -1,5 +1,7 @@
 package comok.article.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import comok.article.entity.Article;
@@ -49,7 +51,13 @@ public class ArticleService {
     public ArticlePageResponse readAll(Long boardId, Long page, Long pageSize) {
         return ArticlePageResponse.of(
                 articleRepository.findAll(boardId, (page - 1) * pageSize, pageSize).stream()
-                .map(ArticleResponse::from).toList(),
+                        .map(ArticleResponse::from).toList(),
                 articleRepository.count(boardId, PageLimitCalculator.calculatePageLimit(page, pageSize, 10L)));
+    }
+
+    public List<ArticleResponse> readAllInfiniteScroll(Long boardId, Long pageSize, Long lastArticleId) {
+        List<Article> articles = lastArticleId == null ? articleRepository.findAllInfiniteScroll(boardId, pageSize)
+                : articleRepository.findAllInfiniteScroll(boardId, pageSize, lastArticleId);
+        return articles.stream().map(ArticleResponse::from).toList();
     }
 }

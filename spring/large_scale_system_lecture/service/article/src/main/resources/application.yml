@@ -5,7 +5,7 @@ spring:
     name: article-service
   datasource: 
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/article
+    url: jdbc:mysql://localhost:3307/article
     username: root
     password: root
   jpa:

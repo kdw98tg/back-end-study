@@ -1,5 +1,8 @@
 package comok.article.api;
 
+import org.springframework.core.ParameterizedTypeReference;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.web.client.RestClient;
 
@@ -39,7 +42,8 @@ public class ArticleApiTest {
 
     @Test
     void updateTest() {
-        ArticleResponse response = update(388897509511569408L, new ArticleUpdateRequest("updated title", "updated content"));
+        ArticleResponse response = update(388897509511569408L,
+                new ArticleUpdateRequest("updated title", "updated content"));
         System.out.println("response= " + response);
     }
 
@@ -71,9 +75,35 @@ public class ArticleApiTest {
                 .body(ArticlePageResponse.class);
         System.out.println("response= " + response);
 
-        System.out.println("response.getArticleCount() = "+ response.getArticleCount());
-        for(ArticleResponse article : response.getArticles()) {
+        System.out.println("response.getArticleCount() = " + response.getArticleCount());
+        for (ArticleResponse article : response.getArticles()) {
             System.out.println("article= " + article);
+        }
+    }
+
+    @Test
+    void readAllInfiniteScrollTest() {
+        List<ArticleResponse> articles1 = restClient.get()
+                .uri("/v1/articles/infinite-scroll?boardId=1&pageSize=5")
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<ArticleResponse>>() {
+                });
+
+        System.out.println("firstPage");
+        for (ArticleResponse articleResponse : articles1) {
+            System.out.println("articleResponse.getArticleId() = " + articleResponse.getArticleid());
+        }
+
+        Long lastArticleId = Long.valueOf(articles1.get(articles1.size() - 1).getArticleid());
+        List<ArticleResponse> articles2 = restClient.get()
+                .uri("/v1/articles/infinite-scroll?boardId=1&pageSize=5&lastArticleId=%s".formatted(lastArticleId))
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<ArticleResponse>>() {
+                });
+
+        System.out.println("secondPage");
+        for (ArticleResponse articleResponse : articles2) {
+            System.out.println("articleResponse.getArticleId() = " + articleResponse.getArticleid());
         }
     }
 

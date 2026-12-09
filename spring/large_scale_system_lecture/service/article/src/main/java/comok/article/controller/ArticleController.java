@@ -10,6 +10,8 @@ import comok.article.request.ArticleCreateRequest;
 import comok.article.request.ArticleUpdateRequest;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -45,9 +47,17 @@ public class ArticleController {
 
     @GetMapping("/v1/articles")
     public ArticlePageResponse readAll(@RequestParam("boardId") Long boardId,
-                                       @RequestParam("page") Long page,
-                                       @RequestParam("pageSize") Long pageSize) {
+            @RequestParam("page") Long page,
+            @RequestParam("pageSize") Long pageSize) {
         return articleService.readAll(boardId, page, pageSize);
+    }
+
+    @GetMapping("/v1/articles/infinite-scroll")
+    public List<ArticleResponse> readAllInfiniteScroll(
+            @RequestParam("boardId") Long boardId,
+            @RequestParam("pageSize") Long pageSize,
+            @RequestParam(value = "lastArticleId", required = false) Long lastArticleId) {
+        return articleService.readAllInfiniteScroll(boardId, pageSize, lastArticleId);
     }
 
 }

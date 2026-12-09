@@ -17,7 +17,7 @@ import lombok.ToString;
 public class Article {
     @Id
     @Column(name = "article_id")
-    private Long articleid;
+    private Long articleId;
     private String title;
     private String content;
     private Long boardId;
@@ -27,7 +27,7 @@ public class Article {
 
     public static Article create(Long articleId, String title, String content, Long boardId, Long writerId) {
         Article article = new Article();
-        article.articleid = articleId;
+        article.articleId = articleId;
         article.title = title;
         article.content = content;
         article.boardId = boardId;
