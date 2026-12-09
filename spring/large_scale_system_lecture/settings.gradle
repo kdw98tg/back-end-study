@@ -1,0 +1,15 @@
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'large_scale_system_lecture'
+
+include 'common'
+include 'common:snowflake'
+include 'service'
+include 'service:article'
+include 'service:comment'
+include 'service:view'
+include 'service:like'
+include 'service:hot-article'
+include 'service:article-read'

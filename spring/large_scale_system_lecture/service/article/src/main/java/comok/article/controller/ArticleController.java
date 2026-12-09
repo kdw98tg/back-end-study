@@ -1,0 +1,53 @@
+package comok.article.controller;
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import comok.article.response.ArticleResponse;
+import comok.article.response.ArticlePageResponse;
+
+import comok.article.service.ArticleService;
+import comok.article.request.ArticleCreateRequest;
+import comok.article.request.ArticleUpdateRequest;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@RestController
+@RequiredArgsConstructor
+public class ArticleController {
+    private final ArticleService articleService;
+
+    @GetMapping("/v1/articles/{articleId}")
+    public ArticleResponse read(@PathVariable("articleId") Long articleId) {
+        return articleService.read(articleId);
+    }
+
+    @PostMapping("/v1/articles")
+    public ArticleResponse create(@RequestBody ArticleCreateRequest articleRequest) {
+        return articleService.create(articleRequest);
+    }
+
+    @PutMapping("/v1/articles/{articleId}")
+    public ArticleResponse update(@PathVariable("articleId") Long articleId,
+            @RequestBody ArticleUpdateRequest articleRequest) {
+        return articleService.update(articleId, articleRequest);
+    }
+
+    @DeleteMapping("/v1/articles/{articleId}")
+    public void delete(@PathVariable("articleId") Long articleId) {
+        articleService.delete(articleId);
+    }
+
+    @GetMapping("/v1/articles")
+    public ArticlePageResponse readAll(@RequestParam("boardId") Long boardId,
+                                       @RequestParam("page") Long page,
+                                       @RequestParam("pageSize") Long pageSize) {
+        return articleService.readAll(boardId, page, pageSize);
+    }
+
+}
